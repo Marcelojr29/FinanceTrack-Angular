@@ -1,0 +1,101 @@
+<div class="page-container" role="main" aria-labelledby="goals-title">
+  <header class="page-header">
+    <div class="header-content">
+      <h1 id="goals-title" class="page-title">
+        <mat-icon aria-hidden="true">pie_chart</mat-icon>
+        Metas Financeiras
+      </h1>
+      <p class="page-subtitle">Planeje e acompanhe seus objetivos financeiros</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" disabled>
+        <mat-icon>add</mat-icon>
+        Nova Meta
+      </button>
+    </div>
+  </header>
+
+  <div class="coming-soon-banner">
+    <mat-icon>rocket_launch</mat-icon>
+    <div>
+      <h3>Em Breve</h3>
+      <p>Defina metas de economia e acompanhe seu progresso em tempo real</p>
+    </div>
+  </div>
+
+  <!-- Progress Overview -->
+  <div class="progress-overview">
+    <mat-card class="progress-card skeleton-card">
+      <mat-card-content>
+        <div class="skeleton-icon"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-value"></div>
+        <div class="skeleton-progress"></div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="progress-card skeleton-card">
+      <mat-card-content>
+        <div class="skeleton-icon"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-value"></div>
+        <div class="skeleton-progress"></div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="progress-card skeleton-card">
+      <mat-card-content>
+        <div class="skeleton-icon"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-value"></div>
+        <div class="skeleton-progress"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Goals List -->
+  <div class="goals-section">
+    <h2 class="section-title">Minhas Metas</h2>
+
+    <div class="goals-list">
+      <mat-card class="goal-card skeleton-card" *ngFor="let i of [1, 2, 3]">
+        <mat-card-header>
+          <div class="goal-header">
+            <div class="skeleton-icon-circle"></div>
+            <div class="goal-info">
+              <div class="skeleton-title"></div>
+              <div class="skeleton-text short"></div>
+            </div>
+          </div>
+          <div class="skeleton-badge"></div>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="skeleton-progress-bar"></div>
+          <div class="goal-details">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+          </div>
+          <div class="skeleton-actions">
+            <div class="skeleton-button"></div>
+            <div class="skeleton-button"></div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Goal Categories -->
+  <div class="categories-section">
+    <h2 class="section-title">Categorias de Metas</h2>
+    
+    <div class="categories-grid">
+      <mat-card class="category-card skeleton-card" *ngFor="let i of [1, 2, 3, 4]">
+        <mat-card-content>
+          <div class="skeleton-icon-large"></div>
+          <div class="skeleton-title"></div>
+          <div class="skeleton-text"></div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

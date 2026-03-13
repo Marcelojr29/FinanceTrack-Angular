@@ -1,0 +1,157 @@
+<div class="dashboard-container" role="main">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>Dashboard Financeiro</h1>
+    <div class="date-info" role="contentinfo" aria-live="polite">
+      <mat-icon aria-hidden="true">calendar_today</mat-icon>
+      <time [attr.datetime]="currentDate | date:'yyyy-MM-dd'">
+        {{ currentDate | date:'fullDate' }}
+      </time>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading" role="status" aria-live="polite">
+    <mat-spinner diameter="50" aria-label="Carregando dados do dashboard"></mat-spinner>
+    <p class="loading-text">Carregando dados...</p>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-content" *ngIf="!loading && summary">
+    <!-- Summary Cards -->
+    <section class="summary-cards" aria-label="Resumo financeiro">
+      <mat-card class="summary-card income" role="article" aria-label="Total de receitas">
+        <mat-card-content>
+          <div class="card-icon" aria-hidden="true">
+            <mat-icon>arrow_upward</mat-icon>
+          </div>
+          <div class="card-info">
+            <h2 class="card-label">Receitas</h2>
+            <p class="card-value">{{ summary.totalIncome | currency:'BRL' }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card expense" role="article" aria-label="Total de despesas">
+        <mat-card-content>
+          <div class="card-icon" aria-hidden="true">
+            <mat-icon>arrow_downward</mat-icon>
+          </div>
+          <div class="card-info">
+            <h2 class="card-label">Despesas</h2>
+            <p class="card-value">{{ summary.totalExpense | currency:'BRL' }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card 
+        class="summary-card balance" 
+        [ngClass]="getAmountClass(summary.balance)"
+        role="article" 
+        aria-label="Saldo atual">
+        <mat-card-content>
+          <div class="card-icon" aria-hidden="true">
+            <mat-icon>account_balance</mat-icon>
+          </div>
+          <div class="card-info">
+            <h2 class="card-label">Saldo</h2>
+            <p class="card-value">{{ summary.balance | currency:'BRL' }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-row" aria-label="Gráficos financeiros">
+      <mat-card class="chart-card" role="article">
+        <mat-card-header>
+          <mat-card-title>
+            <h2>Despesas por Categoria</h2>
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div 
+            class="chart-container" 
+            *ngIf="pieChartData.datasets[0].data.length > 0"
+            role="img"
+            [attr.aria-label]="'Gráfico de pizza mostrando despesas por categoria'">
+            <canvas 
+              baseChart
+              [data]="pieChartData"
+              [options]="pieChartOptions"
+              [type]="chartType">
+            </canvas>
+          </div>
+          <div class="empty-chart" *ngIf="pieChartData.datasets[0].data.length === 0" role="status">
+            <mat-icon aria-hidden="true">pie_chart</mat-icon>
+            <p>Nenhuma despesa registrada</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card" role="article">
+        <mat-card-header>
+          <mat-card-title>
+            <h2>Comparativo Mensal</h2>
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div 
+            class="chart-container"
+            role="img"
+            [attr.aria-label]="'Gráfico de barras comparando receitas e despesas mensais'">
+            <canvas 
+              baseChart
+              [data]="barChartData"
+              [options]="barChartOptions"
+              type="bar">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <!-- Recent Transactions -->
+    <section class="recent-transactions" aria-label="Últimas transações">
+      <div class="section-header">
+        <h2>Últimas Transações</h2>
+      </div>
+      <mat-card class="transactions-card" role="article">
+        <mat-card-content>
+          <ul class="transaction-list" role="list">
+            <li class="transaction-item" *ngFor="let transaction of summary.recentTransactions; trackBy: trackByTransactionId" role="listitem">
+              <div class="transaction-left">
+                <div class="transaction-icon" [ngClass]="transaction.type" aria-hidden="true">
+                  <mat-icon>{{ getCategoryIcon(transaction.categoryId) }}</mat-icon>
+                </div>
+                <div class="transaction-details">
+                  <strong class="transaction-description">{{ transaction.description }}</strong>
+                  <div class="transaction-category">
+                    <mat-icon aria-hidden="true">{{ getCategoryIcon(transaction.categoryId) }}</mat-icon>
+                    <span>{{ getCategoryName(transaction.categoryId) }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="transaction-right">
+                <span class="transaction-amount" [ngClass]="transaction.type" [attr.aria-label]="transaction.type === 'income' ? 'Receita' : 'Despesa'">
+                  {{ transaction.type === 'income' ? '+' : '-' }}{{ transaction.amount | currency:'BRL' }}
+                </span>
+                <time class="transaction-date" [attr.datetime]="transaction.date">{{ transaction.date | date:'dd/MM/yyyy' }}</time>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Empty State -->
+          <div class="empty-state" *ngIf="!summary.recentTransactions || summary.recentTransactions.length === 0" role="status">
+            <mat-icon aria-hidden="true">receipt_long</mat-icon>
+            <p>Nenhuma transação registrada</p>
+            <a mat-raised-button color="primary" routerLink="/transactions/new" aria-label="Criar primeira transação">
+              <mat-icon>add</mat-icon>
+              Criar primeira transação
+            </a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  </div>
+</div>

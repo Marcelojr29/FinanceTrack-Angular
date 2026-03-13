@@ -1,0 +1,168 @@
+<div class="transaction-form-container" role="main">
+  <!-- Header -->
+  <header class="header">
+    <h1>{{ isEditMode ? 'Editar' : 'Nova' }} Transação</h1>
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      type="button"
+      aria-label="Voltar para lista de transações">
+      <mat-icon>arrow_back</mat-icon>
+      Voltar
+    </button>
+  </header>
+
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="loading" role="status" aria-live="polite">
+    <mat-spinner diameter="50" aria-label="Carregando formulário"></mat-spinner>
+    <p class="loading-text">Carregando...</p>
+  </div>
+
+  <!-- Formulário -->
+  <mat-card *ngIf="!loading" role="form">
+    <mat-card-content>
+      <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Tipo (Receita/Despesa) -->
+        <fieldset class="type-selector" aria-label="Selecione o tipo de transação">
+          <legend class="sr-only">Tipo de Transação</legend>
+          <mat-button-toggle-group 
+            formControlName="type" 
+            (change)="onTypeChange()"
+            aria-label="Tipo: receita ou despesa">
+            <mat-button-toggle 
+              value="expense"
+              aria-label="Despesa">
+              <mat-icon aria-hidden="true">arrow_downward</mat-icon>
+              <span>Despesa</span>
+            </mat-button-toggle>
+            <mat-button-toggle 
+              value="income"
+              aria-label="Receita">
+              <mat-icon aria-hidden="true">arrow_upward</mat-icon>
+              <span>Receita</span>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </fieldset>
+
+        <!-- Descrição -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descrição</mat-label>
+          <input 
+            matInput 
+            formControlName="description" 
+            placeholder="Ex: Salário, Supermercado..."
+            autocomplete="off"
+            [attr.aria-required]="true"
+            [attr.aria-invalid]="transactionForm.get('description')?.invalid && transactionForm.get('description')?.touched">
+          <mat-error *ngIf="transactionForm.get('description')?.hasError('required')">
+            Descrição é obrigatória
+          </mat-error>
+          <mat-error *ngIf="transactionForm.get('description')?.hasError('minlength')">
+            Mínimo de 3 caracteres
+          </mat-error>
+          <mat-hint>Informe uma descrição clara para a transação</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Valor</mat-label>
+          <span matPrefix>R$&nbsp;</span>
+          <input 
+            matInput 
+            type="number" 
+            formControlName="amount" 
+            step="0.01" 
+            min="0.01"
+            placeholder="0,00"
+            autocomplete="off"
+            [appNumberOnly]="{ allowDecimal: true, allowNegative: false }"
+            [attr.aria-required]="true"
+            [attr.aria-invalid]="transactionForm.get('amount')?.invalid && transactionForm.get('amount')?.touched">
+          <mat-error *ngIf="transactionForm.get('amount')?.hasError('required')">
+            Valor é obrigatório
+          </mat-error>
+          <mat-error *ngIf="transactionForm.get('amount')?.hasError('min')">
+            Valor deve ser maior que zero
+          </mat-error>
+          <mat-hint>Digite apenas números</mat-hint>
+        </mat-form-field>
+
+        <!-- Categoria -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Categoria</mat-label>
+          <mat-select 
+            formControlName="categoryId"
+            [attr.aria-required]="true"
+            [attr.aria-invalid]="transactionForm.get('categoryId')?.invalid && transactionForm.get('categoryId')?.touched">
+            <mat-option *ngFor="let category of getAvailableCategories()" [value]="category.id">
+              <div class="category-option">
+                <mat-icon [style.color]="category.color" aria-hidden="true">{{ category.icon }}</mat-icon>
+                <span>{{ category.name }}</span>
+              </div>
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="transactionForm.get('categoryId')?.hasError('required')">
+            Categoria é obrigatória
+          </mat-error>
+          <mat-hint>Selecione uma categoria</mat-hint>
+        </mat-form-field>
+
+        <!-- Data -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Data</mat-label>
+          <input 
+            matInput 
+            [matDatepicker]="picker" 
+            formControlName="date"
+            [max]="today"
+            autocomplete="off"
+            [attr.aria-required]="true"
+            [attr.aria-invalid]="transactionForm.get('date')?.invalid && transactionForm.get('date')?.touched">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="transactionForm.get('date')?.hasError('required')">
+            Data é obrigatória
+          </mat-error>
+          <mat-hint>Selecione a data da transação</mat-hint>
+        </mat-form-field>
+
+        <!-- Observações -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Observações (opcional)</mat-label>
+          <textarea 
+            matInput 
+            formControlName="notes" 
+            rows="3"
+            maxlength="500"
+            placeholder="Informações adicionais..."
+            autocomplete="off"
+            [attr.aria-label]="'Observações opcionais'">
+          </textarea>
+          <mat-hint align="end">{{ transactionForm.get('notes')?.value?.length || 0 }}/500</mat-hint>
+        </mat-form-field>
+
+        <!-- Botões -->
+        <div class="form-actions" role="group" aria-label="Ações do formulário">
+          <button 
+            mat-button 
+            type="button" 
+            (click)="onCancel()"
+            aria-label="Cancelar e voltar">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit" 
+            [disabled]="transactionForm.invalid"
+            [attr.aria-disabled]="transactionForm.invalid"
+            [attr.aria-label]="isEditMode ? 'Salvar alterações' : 'Adicionar transação'">
+            <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+            {{ isEditMode ? 'Salvar' : 'Adicionar' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,129 @@
+<div class="login-container">
+  <!-- Lado Esquerdo - Branding -->
+  <div class="branding-section">
+    <div class="branding-content">
+      <div class="logo-container">
+        <mat-icon class="brand-icon">account_balance</mat-icon>
+        <h1 class="brand-name">FinanceTrack</h1>
+        <p class="brand-tagline">Solutions</p>
+      </div>
+      
+      <div class="features-list">
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Controle financeiro completo</span>
+        </div>
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Relatórios detalhados</span>
+        </div>
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Categorização inteligente</span>
+        </div>
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Segurança garantida</span>
+        </div>
+      </div>
+
+      <div class="illustration">
+        <mat-icon class="illustration-icon">analytics</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lado Direito - Formulário de Login -->
+  <div class="form-section">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Bem-vindo de volta</h2>
+        <p>Entre com suas credenciais para acessar sua conta</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input 
+            matInput 
+            type="email" 
+            formControlName="email"
+            placeholder="seu@email.com"
+            autocomplete="username"
+            [attr.aria-label]="'Campo de email'"
+            [attr.aria-required]="true">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+            {{ getErrorMessage('email') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Senha -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Senha</mat-label>
+          <input 
+            matInput 
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            [attr.aria-label]="'Campo de senha'"
+            [attr.aria-required]="true">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button 
+            mat-icon-button 
+            matSuffix 
+            type="button"
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="hidePassword ? 'Mostrar senha' : 'Ocultar senha'">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+            {{ getErrorMessage('password') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Lembrar-me e Esqueci a senha -->
+        <div class="form-options">
+          <mat-checkbox formControlName="rememberMe" color="primary">
+            Lembrar-me
+          </mat-checkbox>
+          <a href="#" class="forgot-password" (click)="$event.preventDefault()">
+            Esqueceu a senha?
+          </a>
+        </div>
+
+        <!-- Botão de Login -->
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit"
+          class="login-button"
+          [disabled]="loading"
+          [attr.aria-label]="'Botão de login'">
+          <span *ngIf="!loading">Entrar</span>
+          <mat-spinner *ngIf="loading" diameter="20" color="accent"></mat-spinner>
+        </button>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>ou</span>
+        </div>
+
+        <!-- Cadastro -->
+        <div class="signup-section">
+          <p>Não tem uma conta?</p>
+          <a href="#" class="signup-link" (click)="$event.preventDefault()">
+            Criar conta gratuita
+          </a>
+        </div>
+      </form>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <p>&copy; {{ currentYear }} FinanceTrack Solutions. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </div>
+</div>

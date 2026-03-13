@@ -1,0 +1,124 @@
+<mat-toolbar color="primary" class="app-toolbar" role="banner" *ngIf="isAuthenticated">
+  <button 
+    mat-icon-button 
+    (click)="sidenav.toggle()" 
+    class="menu-button"
+    aria-label="Alternar menu de navegação"
+    matTooltip="Menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <h1 class="app-title">{{ title }}</h1>
+
+  <span class="spacer"></span>
+
+  <div class="user-info" *ngIf="currentUser">
+    <span class="user-name">{{ currentUser.name }}</span>
+  </div>
+
+  <button 
+    mat-icon-button 
+    [matMenuTriggerFor]="menu" 
+    class="profile-button"
+    aria-label="Menu do usuário"
+    matTooltip="Perfil">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item routerLink="/profile" aria-label="Acessar perfil">
+      <mat-icon>person</mat-icon>
+      <span>Perfil</span>
+    </button>
+    <button mat-menu-item routerLink="/settings" aria-label="Acessar configurações">
+      <mat-icon>settings</mat-icon>
+      <span>Configurações</span>
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()" aria-label="Sair da aplicação">
+      <mat-icon>exit_to_app</mat-icon>
+      <span>Sair</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<!-- Layout autenticado: com sidebar e footer -->
+<mat-sidenav-container class="sidenav-container" *ngIf="isAuthenticated">
+  <mat-sidenav 
+    #sidenav 
+    mode="side" 
+    opened 
+    class="app-sidenav"
+    role="navigation"
+    aria-label="Menu principal de navegação">
+    <nav>
+      <mat-nav-list>
+        <a 
+          mat-list-item 
+          routerLink="/dashboard" 
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{exact: false}"
+          aria-label="Ir para Dashboard">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+
+        <a 
+          mat-list-item 
+          routerLink="/transactions" 
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{exact: true}"
+          aria-label="Ver todas as transações">
+          <mat-icon matListItemIcon>list_alt</mat-icon>
+          <span matListItemTitle>Transações</span>
+        </a>
+
+        <a 
+          mat-list-item 
+          routerLink="/transactions/new" 
+          routerLinkActive="active-link"
+          aria-label="Criar nova transação">
+          <mat-icon matListItemIcon>add_circle</mat-icon>
+          <span matListItemTitle>Nova Transação</span>
+        </a>
+
+        <mat-divider></mat-divider>
+
+        <a 
+          mat-list-item 
+          routerLink="/reports" 
+          routerLinkActive="active-link"
+          aria-label="Visualizar relatórios">
+          <mat-icon matListItemIcon>assessment</mat-icon>
+          <span matListItemTitle>Relatórios</span>
+        </a>
+
+        <a 
+          mat-list-item 
+          routerLink="/goals" 
+          routerLinkActive="active-link"
+          aria-label="Gerenciar metas">
+          <mat-icon matListItemIcon>pie_chart</mat-icon>
+          <span matListItemTitle>Metas</span>
+        </a>
+      </mat-nav-list>
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="sidenav-content" role="main">
+    <div class="content-container" [@routeAnimations]="prepareRoute(outlet)">
+      <router-outlet #outlet="outlet"></router-outlet>
+    </div>
+
+    <footer class="app-footer" role="contentinfo">
+      <div class="footer-content">
+        <p>&copy; {{ currentYear }} FinanceTrack Solutions. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<!-- Layout não autenticado: apenas conteúdo (tela de login) -->
+<div class="login-layout" *ngIf="!isAuthenticated">
+  <router-outlet #outlet="outlet"></router-outlet>
+</div>

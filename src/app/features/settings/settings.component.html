@@ -1,0 +1,140 @@
+<div class="page-container" role="main" aria-labelledby="settings-title">
+  <header class="page-header">
+    <div class="header-content">
+      <h1 id="settings-title" class="page-title">
+        <mat-icon aria-hidden="true">settings</mat-icon>
+        Configurações
+      </h1>
+      <p class="page-subtitle">Personalize sua experiência no FinanceTrack</p>
+    </div>
+  </header>
+
+  <div class="coming-soon-banner">
+    <mat-icon>tune</mat-icon>
+    <div>
+      <h3>Configurações Avançadas</h3>
+      <p>Sistema de configurações completo estará disponível em breve</p>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <!-- General Settings -->
+    <mat-card class="settings-card skeleton-card">
+      <mat-card-header>
+        <div class="card-header">
+          <div class="skeleton-icon-circle"></div>
+          <div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="settings-item" *ngFor="let i of [1, 2, 3, 4]">
+          <div class="setting-info">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+          <div class="skeleton-control"></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Notification Settings -->
+    <mat-card class="settings-card skeleton-card">
+      <mat-card-header>
+        <div class="card-header">
+          <div class="skeleton-icon-circle"></div>
+          <div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="settings-item" *ngFor="let i of [1, 2, 3]">
+          <div class="setting-info">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+          <div class="skeleton-toggle"></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Appearance Settings -->
+    <mat-card class="settings-card skeleton-card">
+      <mat-card-header>
+        <div class="card-header">
+          <div class="skeleton-icon-circle"></div>
+          <div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="theme-options">
+          <div class="theme-option skeleton-theme" *ngFor="let i of [1, 2, 3]">
+            <div class="skeleton-theme-preview"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Privacy Settings -->
+    <mat-card class="settings-card skeleton-card">
+      <mat-card-header>
+        <div class="card-header">
+          <div class="skeleton-icon-circle"></div>
+          <div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="settings-item" *ngFor="let i of [1, 2, 3, 4]">
+          <div class="setting-info">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+          <div class="skeleton-toggle"></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Data & Backup -->
+    <mat-card class="settings-card skeleton-card full-width">
+      <mat-card-header>
+        <div class="card-header">
+          <div class="skeleton-icon-circle"></div>
+          <div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="backup-actions">
+          <div class="backup-card">
+            <div class="skeleton-icon-medium"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-button"></div>
+          </div>
+          <div class="backup-card">
+            <div class="skeleton-icon-medium"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-button"></div>
+          </div>
+          <div class="backup-card">
+            <div class="skeleton-icon-medium"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-button"></div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

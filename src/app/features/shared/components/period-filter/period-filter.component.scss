@@ -1,0 +1,19 @@
+.period-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .custom-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .period-filter {
+    .custom-range {
+      grid-template-columns: 1fr;
+    }
+  }
+}
